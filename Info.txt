@@ -1,0 +1,58 @@
+1️⃣ Volume Spike
+2️⃣ Z-Score
+3️⃣ VWAP
+4️⃣ RSI
+5️⃣ SID signal
+6️⃣ ML interface
+
+
+Signal 1: Moving Average Momentum (Crossover)
+momentum = MA20 − MA50
+If momentum > 0, it indicates bullish momentum (potential buy).
+If momentum < 0, it indicates bearish momentum (potential sell).
+
+Signal 2: Donchian Breakout
+breakout = price − highest(high, 20)
+If breakout > 0, price has broken above the 20-bar high (potential buy).
+If price < lowest(low, 20), it indicates a downside breakout (potential sell).
+
+Signal 3: SID Signal (Inverse Donchian / False Breakout)
+sid = breakout − close
+If price breaks the 20-bar high but closes back below it, it indicates a false breakout (potential sell).
+If price breaks the 20-bar low but closes back above it, it indicates a false breakdown (potential buy).
+
+
+Signal 4: Volume Spike Confirmation
+volume_ratio = volume / avg(volume, 20)
+If volume_ratio > 1.5, it indicates strong participation (signal confirmation).
+If volume_ratio < 1, market participation is weak (signal reliability decreases).
+
+Signal 5: VWAP Deviation
+vwap_diff = price − VWAP
+If vwap_diff > 0, price is trading above VWAP (bullish intraday pressure).
+If vwap_diff < 0, price is trading below VWAP (bearish intraday pressure).
+buy if vwap_deviation < -0.02
+vwap_deviation > 0.02
+
+Signal 6: Z-Score Mean Reversion
+z = (price − mean(price, N)) / std(price, N)
+If z < −2, price is significantly below its average (potential buy).
+If z > 2, price is significantly above its average (potential sell).
+
+Signal 8: ML Prediction (Neural Network / XGBoost)
+ml_score = model prediction probability of price increase.
+If ml_score > 0.65, the model predicts upward movement (potential buy).
+If ml_score < 0.35, the model predicts downward movement (potential sell).
+
+
+
+no trade shud be bigger than 20% of my portfolio
+only trad ein bull markets
+
+Transaction costs included?
+Slippage included?
+Delisted stocks included?
+Survivorship bias removed?
+Look-ahead bias removed?
+Corporate actions handled?
+Walk-forward truly out-of-sample?
